@@ -122,6 +122,7 @@ proc reg data=train;
 model alldiab_bin= &predicts / vif; run;
 
 Proc logistic data=train outest=betas outmodel=scoringdata desc plots(maxpoints=none);
+class &predicts_ng community_1 centr_cluster;
 model alldiab_bin=&predicts_all  /selection=stepwise slentry=0.05 slstay=0.05
 CTABLE pprob=(0 to 1 by 0.05)
 LACKFIT RISKLIMITS;
